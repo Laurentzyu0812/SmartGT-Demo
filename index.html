@@ -1,99 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartGT iOS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d12">
+<meta name="description" content="SmartGT — companion de navigație pentru Suzuki GSX-S1000GT.">
+<title>SMARTGT — Suzuki GSX-S1000GT</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #101820;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-.panel {
-  width: 100%;
-  max-width: 760px;
-  padding: 30px;
-  text-align: center;
-  background: #1b2731;
-  border: 1px solid #354653;
-  border-radius: 24px;
-}
-h1 { font-size: 42px; letter-spacing: 5px; }
-.subtitle { color: #aab8c2; }
-.status { color: #7ed6a5; margin: 25px; }
-.buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.nav {
-  display: block;
-  padding: 28px 10px;
-  border-radius: 16px;
-  color: white;
-  text-decoration: none;
-  font-size: 20px;
-  font-weight: bold;
-}
-.waze { background: #087eb5; }
-.maps { background: #287b55; }
-button {
-  margin-top: 25px;
-  padding: 12px 24px;
-  border: 1px solid #526574;
-  border-radius: 12px;
-  background: #354653;
-  color: white;
-  font-size: 15px;
-}
-.footer { font-size: 12px; color: #aab8c2; margin-top: 28px; }
-@media(max-width:480px) {
-  .buttons { grid-template-columns: 1fr; }
-  h1 { font-size: 32px; }
-}
+:root{color-scheme:dark;--bg:#090d12;--panel:#121a23;--line:#263443;--muted:#9aabba;--text:#f4f7fa;--accent:#d9ff43}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263849 0,transparent 55%),var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(100%,620px);margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand{font-weight:900;letter-spacing:.18em;font-size:19px}.brand span{color:var(--accent)}button,input{font:inherit}.lang{border:1px solid var(--line);background:#101820;color:var(--text);border-radius:999px;padding:9px 13px;font-weight:700}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:800}.hero h1{font-size:clamp(34px,9vw,54px);line-height:1.02;letter-spacing:-.05em;margin:10px 0}.hero p{color:var(--muted);line-height:1.55;margin:0 0 22px}.bike{border:1px solid var(--line);background:linear-gradient(130deg,#17232e,#10161e);border-radius:22px;padding:17px;margin:22px 0}.bike strong{display:block;font-size:16px}.bike small{display:block;color:var(--muted);margin-top:5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin:16px 0}.panel h2{font-size:17px;margin:0 0 7px}.hint{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 14px}
+input{width:100%;padding:16px;border:1px solid #35495b;border-radius:13px;background:#080e14;color:var(--text);outline:none}input:focus{border-color:var(--accent)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.app{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 10px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--text);font-weight:750;background:#1a2631}.app.primary{background:var(--accent);color:#11170a;border-color:var(--accent)}.app:active,.lang:active{transform:scale(.98)}
+.note{font-size:12px;color:var(--muted);line-height:1.55}.status{min-height:18px;color:var(--accent);font-size:12px;margin-top:10px}
+footer{text-align:center;color:#718293;font-size:11px;line-height:1.6;padding:14px 8px}
+@media(min-width:500px){main{padding-top:38px}.actions{grid-template-columns:repeat(4,1fr)}.app{font-size:13px}}
 </style>
 </head>
 <body>
-<div class="panel">
-  <h1>SMARTGT</h1>
-  <div class="subtitle">Suzuki GSX-S1000GT 2025</div>
-  <div class="status">SMARTGT SYSTEM · PROTOTYPE 01</div>
-  <div class="buttons">
-    <a class="nav waze" href="https://waze.com/ul">
-      WAZE<br><small id="wazeText">Navigație</small>
-    </a>
-    <a class="nav maps" href="https://www.google.com/maps">
-      GOOGLE MAPS<br><small id="mapsText">Navigație</small>
-    </a>
-  </div>
-  <button onclick="changeLanguage()" id="language">
-    ROMÂNĂ / ENGLISH
-  </button>
-  <div class="footer" id="footer">
-    Interfață demonstrativă SmartGT iOS
-  </div>
+<main>
+<header><div class="brand">SMART<span>GT</span></div><button class="lang" id="lang" type="button" aria-label="Change language">EN</button></header>
+<section class="hero">
+<div class="eyebrow">RIDE SMARTER</div>
+<h1 data-ro="Drumul tău.<br>În control." data-en="Your ride.<br>In control.">Drumul tău.<br>În control.</h1>
+<p data-ro="Un companion simplu pentru navigația de pe Suzuki GSX-S1000GT." data-en="A simple navigation companion for your Suzuki GSX-S1000GT.">Un companion simplu pentru navigația de pe Suzuki GSX-S1000GT.</p>
+</section>
+<div class="bike"><strong>SUZUKI GSX-S1000GT</strong><small data-ro="Model 2025 · SmartGT companion" data-en="2025 model · SmartGT companion">Model 2025 · SmartGT companion</small></div>
+<section class="panel">
+<h2 data-ro="Unde mergem?" data-en="Where to?">Unde mergem?</h2>
+<p class="hint" data-ro="Introdu destinația pe telefon, apoi alege aplicația de navigație." data-en="Enter your destination on your phone, then choose your navigation app.">Introdu destinația pe telefon, apoi alege aplicația de navigație.</p>
+<input id="destination" type="text" autocomplete="street-address" placeholder="Oraș, adresă sau loc..." aria-label="Destinație">
+<div class="actions">
+<a class="app primary" id="waze" href="https://waze.com/ul" target="_blank" rel="noopener">➤ Waze</a>
+<a class="app" id="google" href="https://www.google.com/maps" target="_blank" rel="noopener">⌖ Google Maps</a>
+<a class="app" id="apple" href="https://maps.apple.com/" target="_blank" rel="noopener"> Apple Maps</a>
+<a class="app" id="sygic" href="https://www.sygic.com/" target="_blank" rel="noopener">◈ Sygic</a>
 </div>
+<div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2 data-ro="Conceput pentru drum" data-en="Made for the ride">Conceput pentru drum</h2>
+<p class="note" data-ro="SmartGT este un proiect companion. Aplicațiile de navigație se deschid pe iPhone. Afișarea și controlul pe ecranul TFT depind de compatibilitatea și aprobarea Suzuki mySPIN; această pagină nu modifică și nu înlocuiește sistemul original." data-en="SmartGT is a companion project. Navigation apps open on your iPhone. Display and control on the TFT depend on Suzuki mySPIN compatibility and approval; this page does not modify or replace the original system.">SmartGT este un proiect companion. Aplicațiile de navigație se deschid pe iPhone. Afișarea și controlul pe ecranul TFT depind de compatibilitatea și aprobarea Suzuki mySPIN; această pagină nu modifică și nu înlocuiește sistemul original.</p>
+</section>
+<footer>SMARTGT · COMMUNITY PROJECT<br>Not affiliated with Suzuki, Bosch, Waze or Google.</footer>
+</main>
 <script>
-let english = false;
-function changeLanguage() {
-  english = !english;
-  document.documentElement.lang = english ? "en" : "ro";
-  document.getElementById("wazeText").textContent = english ? "Navigation" : "Navigație";
-  document.getElementById("mapsText").textContent = english ? "Navigation" : "Navigație";
-  document.getElementById("footer").textContent = english
-    ? "SmartGT iOS demonstration interface"
-    : "Interfață demonstrativă SmartGT iOS";
-  document.getElementById("language").textContent = english
-    ? "ENGLISH / ROMÂNĂ" : "ROMÂNĂ / ENGLISH";
+let language="ro";
+const $=id=>document.getElementById(id);
+function destination(){return $("destination").value.trim()}
+function setLinks(){
+ const q=destination(), enc=encodeURIComponent(q);
+ $("waze").href=q?"https://waze.com/ul?q="+enc+"&navigate=yes":"https://waze.com/ul";
+ $("google").href=q?"https://www.google.com/maps/search/?api=1&query="+enc:"https://www.google.com/maps";
+ $("apple").href=q?"https://maps.apple.com/?q="+enc:"https://maps.apple.com/";
+ $("status").textContent=q?(language==="ro"?"Destinația este pregătită. Alege aplicația.":"Destination ready. Choose an app."):"";
 }
+$("destination").addEventListener("input",setLinks);
+$("lang").addEventListener("click",()=>{
+ language=language==="ro"?"en":"ro";document.documentElement.lang=language;$("lang").textContent=language==="ro"?"EN":"RO";
+ document.querySelectorAll("[data-ro]").forEach(el=>el.innerHTML=el.getAttribute("data-"+language));
+ $("destination").placeholder=language==="ro"?"Oraș, adresă sau loc...":"City, address or place...";
+ $("destination").setAttribute("aria-label",language==="ro"?"Destinație":"Destination");setLinks();
+});
+setLinks();
 </script>
 </body>
 </html>
